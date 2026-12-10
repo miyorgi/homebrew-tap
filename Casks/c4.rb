@@ -1,9 +1,9 @@
 cask "c4" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.1.0-beta.17"
-  sha256 arm:   "524eba6372a4b724052279c07414d06fdcef77f58c6839d4e71a004fd6123ab8",
-         intel: "08d4063126e27e8c1049ddb887c447a371e840cfb3e8bef9676610bfd0a43a94"
+  version "0.1.0-beta.18"
+  sha256 arm:   "98db5868751060e6e67d46e7d4eda6b14d2b1ae5a63f12b7c9d300fcc82e6b92",
+         intel: "365ee12d61919f86ce60a0202a6787056c9da4ccdff1e78ad70148ef6c6590b5"
 
   url "https://downloads.miyorgi.com/c4/#{version}/miyorgi-c4-#{version}-darwin-#{arch}.zip"
   name "Miyorgi C4"
