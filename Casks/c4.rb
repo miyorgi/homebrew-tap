@@ -5,8 +5,7 @@ cask "c4" do
   sha256 arm:   "d46106a922cd7b9eabc82d0dae4ca5088c3529a39bbe0ea78eaeb9ba990194ac",
          intel: "f8b4080c4edf8da07bc11e453fab08f2c757bbd938289304035da2c64b51b2d7"
 
-  url "https://github.com/miyorgi/homebrew-tap/releases/download/v#{version}/miyorgi-c4-#{version}-darwin-#{arch}.zip",
-      verified: "github.com/miyorgi/homebrew-tap/"
+  url "https://github.com/miyorgi/homebrew-tap/releases/download/v#{version}/miyorgi-c4-#{version}-darwin-#{arch}.zip"
   name "Miyorgi C4"
   desc "Model software architecture and preview C4 diagrams"
   homepage "https://miyorgi.com/c4/"

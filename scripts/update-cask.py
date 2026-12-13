@@ -80,9 +80,7 @@ text, count = re.subn(r'  sha256 arm:   "[a-f0-9]+",\n         intel: "[a-f0-9]+
                      f'  sha256 arm:   "{checksums["arm64"]}",\n         intel: "{checksums["amd64"]}"', text)
 assert count == 1
 cask_url = base + '/v#{version}/miyorgi-c4-#{version}-darwin-#{arch}.zip'
-text, count = re.subn(r'^  url "[^"]+\.zip(?:\?download=1)?"(?:,\n +verified: "[^"]+")?$',
-                      f'  url "{cask_url}",\n      verified: "github.com/{repo}/"',
-                      text, flags=re.MULTILINE)
+text, count = re.subn(r'^  url "[^"]+\.zip"$', f'  url "{cask_url}"', text, flags=re.MULTILINE)
 if count != 1:
     raise SystemExit('Expected one cask archive URL')
 if text != path.read_text():
