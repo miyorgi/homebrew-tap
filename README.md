@@ -37,14 +37,19 @@ another CLI installation or a new setup run before they can check or preview mod
 
 ## Releases
 
-Release archives stay on https://downloads.miyorgi.com/. This public repository
-contains installation metadata and maintenance scripts, not the private CLI source.
+Homebrew downloads the signed macOS archives from this tap’s GitHub Releases.
+The CLI source remains private.
 The cask is beta software. Homebrew installation does not imply independent
 Homebrew endorsement or company IT approval.
 
 The update workflow checks the published release manifest hourly and can also run
-manually. It updates only signed releases with both Mac architectures. Checksums
-and URLs are pinned in the cask; installation does not execute an unpinned latest file.
+manually. For each new signed release, it verifies both Mac archives against
+the published checksums before uploading them. It checks both public downloads
+again before updating the cask. Existing release files are never replaced.
+
+Run `python3 scripts/update-cask.py --check` to compare the cask with the
+manifest without publishing. Running without `--check` requires release access
+through the GitHub CLI when the cask needs an update.
 
 See https://miyorgi.com/c4/ for the product and direct downloads. This repository
 does not change the license terms of the CLI or its bundled dependencies.
