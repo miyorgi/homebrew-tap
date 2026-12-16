@@ -1,9 +1,9 @@
 cask "c4" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.1.0-beta.27"
-  sha256 arm:   "a14ad564c44f3cf310f0c969e5ca07494053cbbb50796a514de3a221f8660991",
-         intel: "424c8399639da7385aa167d0dbbc9a7e4cd1e7b3f14c8bd1d3e04cb132ea4bc6"
+  version "0.1.0-beta.28"
+  sha256 arm:   "2080bc7f912f51bcf649625fba13d78b297a6b502354e4a1c0c2e924db408cc4",
+         intel: "d2681387529ccb79224d75b2cfa3825ba8a7cc3dd0dc565f634af2c0e5a2847f"
 
   url "https://github.com/miyorgi/homebrew-tap/releases/download/v#{version}/miyorgi-c4-#{version}-darwin-#{arch}.zip"
   name "Miyorgi C4"
