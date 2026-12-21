@@ -10,7 +10,25 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      - name: Verify website release links point at the Homebrew archives
+        run: |
+          set -euo pipefail
+          version=$(awk -F'"' '/^  version "/ {print $2}' Casks/c4.rb)
+          curl -fsS --max-time 30 --retry 2 https://miyorgi.com/api/releases/c4 -o "$RUNNER_TEMP/release.json"
+          python3 - "$version" "$RUNNER_TEMP/release.json" <<'PYTHON'
+          import json, sys
+          version = sys.argv[1]
+          with open(sys.argv[2]) as file:
+              manifest = json.load(file)
+          assert manifest['version'] == version and manifest['signed'] is True
+          for arch in ('arm64', 'amd64'):
+              expected = f'https://github.com/miyorgi/homebrew-tap/releases/download/v{version}/miyorgi-c4-{version}-darwin-{arch}.zip'
+              matches = [a for a in manifest['archives'] if a['os'] == 'darwin' and a['arch'] == arch]
+              assert len(matches) == 1 and matches[0]['url'] == expected, arch
+              print('Website links to verified mirror for', arch)
+          PYTHON
       - name: Check signed downloads against the current cask
+        if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
           version=$(awk -F'"' '/^  version "/ {print $2}' Casks/c4.rb)
