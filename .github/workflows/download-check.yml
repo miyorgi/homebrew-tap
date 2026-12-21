@@ -10,11 +10,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Verify direct downloads against the current cask
+      - name: Check signed downloads against the current cask
         run: |
           set -euo pipefail
           version=$(awk -F'"' '/^  version "/ {print $2}' Casks/c4.rb)
           test -n "$version"
+          failed=0
           for arch in arm64 amd64; do
             if [[ "$arch" == arm64 ]]; then
               expected=$(awk -F'"' '/sha256 arm:/ {print $2}' Casks/c4.rb)
@@ -22,7 +23,16 @@ jobs:
               expected=$(awk -F'"' '/intel: "/ && !/arch arm:/ {print $2}' Casks/c4.rb)
             fi
             [[ "$expected" =~ ^[a-f0-9]{64}$ ]]
-            url="https://downloads.miyorgi.com/c4/$version/miyorgi-c4-$version-darwin-$arch.zip"
-            curl -fsSL --retry 3 --max-time 120 --write-out "HTTP %{http_code} ($arch)\n" -o "$RUNNER_TEMP/$arch.zip" "$url"
-            echo "$expected  $RUNNER_TEMP/$arch.zip" | shasum -a 256 -c -
+            file="miyorgi-c4-$version-darwin-$arch.zip"
+            for base in "https://github.com/miyorgi/homebrew-tap/releases/download/v$version" "https://downloads.miyorgi.com/c4/$version"; do
+              echo "Checking $base/$file"
+              if curl -fsSL --proto '=https' --retry 3 --max-time 120 --write-out "HTTP %{http_code} ($arch)\n" \
+                --dump-header "$RUNNER_TEMP/headers" -o "$RUNNER_TEMP/$arch.zip" "$base/$file"; then
+                echo "$expected  $RUNNER_TEMP/$arch.zip" | shasum -a 256 -c - || failed=1
+              else
+                grep -Ei '^(HTTP/|cf-ray:|cf-mitigated:|cf-cache-status:|server:|content-type:)' "$RUNNER_TEMP/headers" || true
+                failed=1
+              fi
+            done
           done
+          exit "$failed"
